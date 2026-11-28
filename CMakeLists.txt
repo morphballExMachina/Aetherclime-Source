@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(Aetherclime VERSION 0.5.0 LANGUAGES CXX)
+project(Aetherclime VERSION 0.5.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -312,9 +312,11 @@ if(AETHERCLIME_BUILD_SKSE)
     if(NOT WIN32)
         message(FATAL_ERROR "The SKSE DLL can only be built on Windows")
     endif()
-    find_package(CommonLibSSE CONFIG REQUIRED)
-    find_package(nlohmann_json CONFIG REQUIRED)
-    add_commonlibsse_plugin(Aetherclime SOURCES
+    # Experimental MIT CommonLibSSE-NG V5 source checkout. Off by default;
+    # the existing vcpkg/CommonLib 3.7.0 build remains untouched.
+    set(AETHERCLIME_COMMONLIB_SOURCE_DIR "" CACHE PATH
+        "Path to pinned MIT CommonLibSSE-NG V5 extern/CommonLibSSE source directory")
+    set(_aetherclime_plugin_sources
         src/SksePlugin.cpp
         src/ApiProbeHost.cpp
         src/ApiProbeHost.h
@@ -322,6 +324,27 @@ if(AETHERCLIME_BUILD_SKSE)
         src/SettingsJson.h
         include/Aetherclime/PluginApi.h
     )
+    if(AETHERCLIME_COMMONLIB_SOURCE_DIR)
+        if(NOT EXISTS "${AETHERCLIME_COMMONLIB_SOURCE_DIR}/src/REL/ID.cpp")
+            message(FATAL_ERROR "Invalid V5 CommonLib source checkout: ${AETHERCLIME_COMMONLIB_SOURCE_DIR}")
+        endif()
+        # Build only Aetherclime's tests, not the vendored dependency's Catch2 tests.
+        set(BUILD_TESTS OFF CACHE BOOL "Disable CommonLib vendor tests" FORCE)
+        set(ENABLE_SKYRIM_SE ON CACHE BOOL "" FORCE)
+        set(ENABLE_SKYRIM_AE ON CACHE BOOL "" FORCE)
+        set(ENABLE_SKYRIM_VR OFF CACHE BOOL "" FORCE)
+        add_subdirectory("${AETHERCLIME_COMMONLIB_SOURCE_DIR}"
+            "${CMAKE_CURRENT_BINARY_DIR}/vendor-commonlibsse-v5")
+        # The older CommonLib CMake helper does not emit the Address Library V5
+        # metadata bit, so declare SKSEPlugin_Version explicitly in a separate TU.
+        add_library(Aetherclime SHARED ${_aetherclime_plugin_sources} src/PluginVersionV5.cpp)
+        target_link_libraries(Aetherclime PRIVATE CommonLibSSE::CommonLibSSE)
+        message(STATUS "Aetherclime V5 experiment: external MIT CommonLib source (not vcpkg CommonLib)")
+    else()
+        find_package(CommonLibSSE CONFIG REQUIRED)
+        add_commonlibsse_plugin(Aetherclime SOURCES ${_aetherclime_plugin_sources})
+    endif()
+    find_package(nlohmann_json CONFIG REQUIRED)
     set_source_files_properties(src/ApiProbeHost.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
     # Optional-at-runtime consumer DLL, built separately with public ABI headers only.
     add_library(AetherclimeApiProbe SHARED tools/api-probe/ApiProbeWin32.cpp)

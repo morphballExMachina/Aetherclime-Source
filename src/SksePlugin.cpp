@@ -2977,7 +2977,7 @@ void OnMessage(SKSE::MessagingInterface::Message* message) {
                         "enable those two probes too. Weather correlation remains OFF.");
                 }
             }
-            SKSE::log::info("Aetherclime 0.5.0 RC1 initialized "
+            SKSE::log::info("Aetherclime 0.5.1 RC1 initialized "
                 "(bounded thermal shadow preview enabled={}, fadeDistanceRawUnits={:.1f}, "
                 "maxCompensationC={:.2f}, maxLifetimeGameHours={:.3f}, "
                 "native region atlas shadow available, geographic gap review enabled, "

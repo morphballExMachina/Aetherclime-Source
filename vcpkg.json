@@ -1,6 +1,6 @@
 {
   "name": "aetherclime",
-  "version-string": "0.5.0-rc1",
+  "version-string": "0.5.1-rc1",
   "description": "Modular environmental climate core for Skyrim SE/AE",
   "dependencies": [
     "commonlibsse-ng",

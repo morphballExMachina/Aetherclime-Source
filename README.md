@@ -6,7 +6,7 @@
 
 Aetherclime is a read-only native SKSE framework providing calendar seasons, regional climate, available weather and geographic context, modeled outdoor and indoor temperatures, and a versioned C API for other plugins. Its estimates include availability and provenance metadata so consumers can make informed decisions.
 
-**0.5.0 RC1** is a release candidate. This repository contains source and developer-facing materials, **not** an installable Skyrim DLL. The runtime FOMOD is distributed separately on Nexus. Broader performance and modlist compatibility testing is still in progress.
+**0.5.1 RC1** is a release candidate. This repository contains source and developer-facing materials, **not** an installable Skyrim DLL. The runtime FOMOD is distributed separately on Nexus. Broader performance and modlist compatibility testing is still in progress.
 
 ## Features
 
@@ -35,12 +35,12 @@ For C++ consumers, `include/Aetherclime/PluginApi.h` is the authoritative C ABI 
 Requirements: Windows x64, Visual Studio C++ build tools, CMake, Ninja, vcpkg, and a compatible SKSE setup. The intended vcpkg triplet is `x64-windows-static-md`.
 
 ```powershell
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static-md -DAETHERCLIME_BUILD_SKSE=ON
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows-static-md -DAETHERCLIME_BUILD_SKSE=ON -DAETHERCLIME_COMMONLIB_SOURCE_DIR=C:/Dev/CommonLibSSE-NG-V5/extern/CommonLibSSE
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-The release's binary packaging script is `tools/Package-AetherclimeRC1.ps1`. It requires a locally built Windows DLL and copies verified third-party copyright notices from installed vcpkg packages. Source SDK users do not need to run that script to consume the public headers.
+For the validated 0.5.1 dual-runtime build, first check out the pinned CommonLib fork, then follow [runtime build instructions](docs/BUILD_RUNTIME_051.md). The runtime FOMOD is distributed separately on Nexus; the public SDK headers do not require a provider build.
 
 ## Repository layout
 

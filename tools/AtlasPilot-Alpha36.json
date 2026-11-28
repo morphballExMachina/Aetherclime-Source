@@ -1,0 +1,40 @@
+{
+  "atlasZones": [
+    {
+      "label": "Alpha36 pilot Eastmarch Alpha35 #180",
+      "regionKey": "eastmarch",
+      "worldspaceFormId": 60,
+      "minXRaw": 114440,
+      "maxXRaw": 115848,
+      "minYRaw": -37607,
+      "maxYRaw": -36597
+    },
+    {
+      "label": "Alpha36 pilot Eastmarch Alpha35 #192",
+      "regionKey": "eastmarch",
+      "worldspaceFormId": 60,
+      "minXRaw": 102116,
+      "maxXRaw": 104852,
+      "minYRaw": -28894,
+      "maxYRaw": -26402
+    },
+    {
+      "label": "Alpha36 pilot Eastmarch Alpha35 #208",
+      "regionKey": "eastmarch",
+      "worldspaceFormId": 60,
+      "minXRaw": 85753,
+      "maxXRaw": 86907,
+      "minYRaw": -4345,
+      "maxYRaw": -3598
+    },
+    {
+      "label": "Alpha36 pilot Falkreath Alpha34 #16",
+      "regionKey": "falkreath",
+      "worldspaceFormId": 60,
+      "minXRaw": -24851,
+      "maxXRaw": -20232,
+      "minYRaw": -67650,
+      "maxYRaw": -66516
+    }
+  ]
+}

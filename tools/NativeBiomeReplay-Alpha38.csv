@@ -1,0 +1,19 @@
+label,worldspace,x,y,observed,expectedBiome
+A34 Falkreath 11 before,60,-4111.1,-64206.7,provisional falkreath,
+A34 Falkreath 11 fallback,60,-8211.3,-63133.8,fallback +5.85C,
+A34 Falkreath 16 fallback,60,-20488.2,-66772.6,fallback,
+A34 Falkreath 16 after,60,-24595.0,-67393.4,anchor falkreath -5.72C,
+A35 Eastmarch 180 fallback,60,114696.6,-37350.7,fallback,
+A35 Eastmarch 180 after,60,115591.1,-36853.4,named eastmarch -15.99C,
+A35 Eastmarch 192 fallback,60,104595.5,-28637.5,fallback,
+A35 Eastmarch 192 after,60,102372.5,-26658.2,named eastmarch -15.98C,
+A35 Eastmarch 190 before,60,108869.4,-32764.8,provisional eastmarch,
+A35 Eastmarch 190 fallback,60,106489.3,-31173.4,fallback +15.97C,
+A35 Eastmarch 208 fallback,60,86650.5,-4088.7,fallback,
+A35 Eastmarch 208 after,60,86009.2,-3854.6,named eastmarch -15.96C,
+A36 Eastmarch 44 fallback,60,167942.9,70321.2,fallback -15.81C handoff,
+A37 Falkreath load,60,-26500.3,-105876.0,named falkreath no polygon coverage,
+A37 Falkreath save 1,60,-25934.6,-105416.6,named falkreath no polygon coverage,
+A37 Falkreath save 2,60,-26527.7,-105834.6,named falkreath no polygon coverage,
+A37 Winterhold bridge,60,109542.4,104511.7,WeatherWinterhold and WeatherSnow present,snow
+A37 Winterhold coast,60,116818.9,112079.1,WeatherCoast present,coastal

@@ -1,7 +1,7 @@
 # Aetherclime Native API Reference
 
-**Framework:** Aetherclime 0.5.0 RC1  
-**Audience:** SKSE/C++ plugin developers  
+**Framework:** Aetherclime 0.5.1 RC1
+**Audience:** SKSE/C++ plugin developers
 **Interface:** Synchronous, versioned native DLL exports (Windows x64)
 
 *Aetherclime understands the environment. Other mods bring it to life.*

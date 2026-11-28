@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "settings": {
+    "transitionDays": 12,
+    "anomalyAmplitudeC": 4.0,
+    "weatherSeed": 1337,
+    "fallbackRegion": "temperate"
+  },
+  "months": {
+    "Morning Star": "WIN",
+    "Sun's Dawn": "WIN",
+    "First Seed": "WIN",
+    "Rain's Hand": "SPR",
+    "Second Seed": "SPR",
+    "Mid Year": "SUM",
+    "Sun's Height": "SUM",
+    "Last Seed": "SUM",
+    "Hearthfire": "AUT",
+    "Frostfall": "AUT",
+    "Sun's Dusk": "WIN",
+    "Evening Star": "WIN"
+  }
+}
